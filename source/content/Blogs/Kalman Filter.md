@@ -11,8 +11,8 @@ In any autonomous system, you rarely have perfect information. Your internal phy
 This post demystifies the standard linear Kalman filter from first principles. Using a simple 1D motion model, we will walk step-by-step through the matrix algebra behind the recursive Predict and Update loops. We will translate basic Newtonian kinematics into state vectors, track how uncertainty grows and shrinks using covariance matrices, and mathematically show how the Kalman Gain uses a simple position measurement to automatically correct an unmeasured velocity state.
 ### Introduction
 Kalman filter at its core is a recursive bayes estimator ([[Bayes Filter]]). This means that the estimation of the state from previous time steps and the current measurements are required to calculate the current state.
-One of the assumptions while using Kalman Filter are that all the involved probablity distribution are required to be Gaussian Distributions. 
-(For cases following other probablisitic distribution, other filters like Particle Filter, etc can be used.)
+One of the assumptions while using Kalman Filter are that all the involved probability distribution are required to be Gaussian Distributions. 
+(For cases following other probabilistic distribution, other filters like Particle Filter, etc can be used.)
 
 At its core the kalman filter has 2 steps ie.
 - Prediction
@@ -20,8 +20,8 @@ At its core the kalman filter has 2 steps ie.
 
 Also it can be noted that the Kalman Filter is the optimal solution for linear models and Gaussian distributions.
 
-### Perdiction Step
-This state involves prediction of the future state using the current state and the control input sent. It projects the state forward in time. The prediction phase asks the question "Based on the last state and the control input recieved, what should be the current state of the system?".
+### Prediction Step
+This state involves prediction of the future state using the current state and the control input sent. It projects the state forward in time. The prediction phase asks the question "Based on the last state and the control input received, what should be the current state of the system?".
 
 Therefore we can map it to:
 
@@ -35,7 +35,7 @@ where:
 - $B_t$: A matrix of size $n \times m$ that is multiplied by the control vector. This describes how the control input will change the state from $t - 1$ to $t$.
 - $u_t$: The control vector at time $t$.
 
-This equation describes the physics and the control input of the system to predict the next state. Lets assume the exmaple of a 1D car where, each state using 2 variables $[position(p), velocity(v)]$.
+This equation describes the physics and the control input of the system to predict the next state. Lets assume the example of a 1D car where, each state using 2 variables $[position(p), velocity(v)]$.
 
 From basic Newtonian physics, assuming constant acceleration over a tiny time step ($\Delta t$), the equations of motion are:
 
@@ -47,7 +47,7 @@ To make this computable for a Kalman filter, we pack these two separate equation
 - **$\mu$ (State):** We stack position and velocity into a vector: $\begin{bmatrix} p \\ v \end{bmatrix}$
 - **$u_t$ (Control Input):** The known acceleration commanded to the motors: $\begin{bmatrix} a \end{bmatrix}$
 
-By mapping the physics to matrices, we extract $F$ and $B$:
+By mapping the physics to matrices, we extract $A_t$ and $B_t$:
 
 $$\begin{bmatrix} p_{new} \\ v_{new} \end{bmatrix} = \underbrace{\begin{bmatrix} 1 & \Delta t \\ 0 & 1 \end{bmatrix}}_{A_t} \begin{bmatrix} p_{old} \\ v_{old} \end{bmatrix} + \underbrace{\begin{bmatrix} \frac{1}{2}\Delta t^2 \\ \Delta t \end{bmatrix}}_{B_t} \underbrace{\begin{bmatrix} a \end{bmatrix}}_{u_t}$$
 
@@ -56,7 +56,7 @@ $$\overline{\Sigma}_t = A_t \Sigma_{t-1} A_t^T + R_t$$where
 - $\overline{\Sigma}_t$: The predicted uncertainty. Note that uncertainty grows during the predict step because you are projecting forward without new ground truth.
 - $R_t$: The Process Noise Covariance. This is a crucial tuning parameter. It represents the uncertainty in your physics model.
 
-Continuing the motion example, since the previous state estimate wasnt perfect and the real world doesn't always obey basic laws of motion.
+Continuing the motion example, since the previous state estimate wasn't perfect and the real world doesn't always obey basic laws of motion.
 The uncertainty will increase when you predict the future state without looking at the sensors.
 
 The Covariance Matrix ($\Sigma$) tracks the variance of your state variables. 
@@ -116,9 +116,9 @@ where:
 - **$C_t \overline{\mu}_t$**: The measurement predicted according to the measurement probability.
 - **$(z_t - C_t \overline{\mu}_t)$**: The deviation of the actual measurement from the predicted measurement. This line adjusts the mean in proportion to both this deviation and the Kalman gain $K_t$.
 
-So now assume that teh predicted estimate before the measurement was $\overline{\mu}_t = \begin{bmatrix} p_{pred} \\ v_{pred} \end{bmatrix}$, and the GPS measurement gave us a raw positional reading ie. $z_{pos}$
+So now assume that the predicted estimate before the measurement was $\overline{\mu}_t = \begin{bmatrix} p_{pred} \\ v_{pred} \end{bmatrix}$, and the GPS measurement gave us a raw positional reading ie. $z_{pos}$
 
-Now we can appy teh measurement matrix to our predicted state: 
+Now we can apply the measurement matrix to our predicted state: 
 
 $$\begin{bmatrix} 1 & 0 \end{bmatrix} \begin{bmatrix} p_{pred} \\ v_{pred} \end{bmatrix} = p_{pred}$$
 
@@ -138,7 +138,7 @@ Now we can calculate the update as
 
 $$\Sigma_t = \begin{bmatrix} (1 - K_p) & 0 \\ -K_v & 1 \end{bmatrix} \begin{bmatrix} Var(p) & Cov(p,v) \\ Cov(v,p) & Var(v) \end{bmatrix}$$
 
-So the new pose variance becomes 
+So the new position variance becomes 
 
 $$Var(p)_{new} = (1 - K_p) Var(p)_{old}$$
 ##### Note

@@ -2,7 +2,7 @@
 title: Image - DeHaze
 date: 2023-09-24T06:49:05+05:30
 description: AI-powered real-time dehazing algorithm to enhance visibility in smoke-filled environments for improved rescue operations.
-gtihub repo: https://github.com/ag3ntmoriarty/Image-DeHaze
+github repo: https://github.com/ag3ntmoriarty/Image-DeHaze
 ---
 ![[image_dehaze.png]]
 
@@ -12,7 +12,7 @@ Showcasing the hazy view (left) and the dehazed view (right)
 ## **Project Overview**  
 The **AI-ML Based Intelligent De-Smoking/De-Hazing Algorithm** is an advanced real-time image and video processing solution designed to enhance visibility in fire-prone environments. Developed as part of **Smart India Hackathon (SIH) 2023**, this project focuses on improving rescue operations by providing clear visuals of areas affected by smoke and haze, particularly in indoor fire hazards.  
 
-📂 **GitHub Repository**: [SIH2023-PixelEncoders](https://github.com/agntgalahad/SIH2023-PixelEncoders)  
+📂 **GitHub Repository**: [Image-DeHaze](https://github.com/ag3ntmoriarty/Image-DeHaze)  
 
 ![](https://www.youtube.com/watch?v=CqyUP8Gyb9Y)
 
@@ -31,7 +31,7 @@ We implemented **two major improvements** over existing dehazing models:
 **GridDehazeNet Enhancement**  
    - Integrated **Pixel Attention Mechanism** to improve dehazing quality  
    - Improved **SSIM score** to **0.9841** (original: 0.9836)  
-   - Reduced **latency to 9.91 ms** (original: 9.905 ms)  
+   - Kept **latency at 9.91 ms**, essentially unchanged (original: 9.905 ms)  
 
 **MixDehazeNet Optimization**  
    - Introduced **Mix Structure Block**  

@@ -24,14 +24,14 @@ here $[\mathbf{t}_s]_{\times}$ is the skew-symmetric matrix of the translation v
 If $\mathbf{x}_L$ and $\mathbf{x}_R$ are the normalized coordinates of the same 3D point in the left and right cameras respectively, then 
 
 $$\mathbf{x}_R^T E \mathbf{x}_L = 0$$
-This basically says that the 3 vectors $x_R, x_L$ and $E$ lie on the same plane, known as the epipolar plane. In the diagram above its the plane created by O1, O2 and P.
+This basically says that the vectors $\mathbf{x}_L$, $\mathbf{x}_R$ and the baseline $\mathbf{t}_s$ lie on the same plane, known as the epipolar plane. In the diagram above its the plane created by O1, O2 and P.
 
 ### Fundamental Matrix ($F$)
 The fundamental matrix is the parameters that are used in real life for calculating the estimated position of a feature from one camera to the other. Its a $3 \times 3$ matrix that represents the translation, rotation and the optical properties of both of the cameras in the stereo setup.
 
 $$F = K_R^{-T} E K_L^{-1}$$
 #### Where is the Fundamental Matrix used ?
-Suppose the location of a feature in the left camera feed to be $p_L = [u_l, v_L, 1]^T$. The fundamental matrix is a $3 \times 3$ skew-symmetric matrix. 
+Suppose the location of a feature in the left camera feed to be $p_L = [u_L, v_L, 1]^T$. The fundamental matrix is a $3 \times 3$ matrix of rank 2. 
 
 Given the epipolar constraints we can say that there will be a line $l_R$ in the right camera feed that will be containing the feature. We can calculate
 
@@ -40,7 +40,7 @@ here $l_R$ will be a $3 \times 1$ matrix say $[a, b, c]^T$ that represents the l
 
 ##### Note 
 The line $l_R$ is generally horizontal in a calibrated system, given that the cameras are vertically aligned and are not tilted relative to each other. But in scenarios where the cameras are relatively tilted or vertically misaligned the line $l_R$ can be slanted. 
-This is corrected using a homeographic transformation that reprojects the images in a mathematically perfect virtual space.
+This is corrected using a homographic transformation that reprojects the images in a mathematically perfect virtual space.
 
 
 ### Depth Reconstruction

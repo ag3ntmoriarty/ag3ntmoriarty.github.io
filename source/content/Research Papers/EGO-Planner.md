@@ -7,7 +7,7 @@ tags:
 ---
 
 #### Novelty
-1. Propose an [[ESDF]] free path planner
+1. Propose an ESDF free path planner
 
 ## Methodology
 ### Collision Avoidance Force Estimation
@@ -93,9 +93,9 @@ where
 
 
 ## Related
-* [[ESDF]]
-* [[Autonomous Navigation]]
-* [[B Spline]]
-* [[FAST Planner]]
-* [[Path Planning]]
-* [[Occupancy Grid]]
+* ESDF
+* Autonomous Navigation
+* B Spline
+* FAST Planner
+* Path Planning
+* Occupancy Grid

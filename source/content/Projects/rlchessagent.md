@@ -2,7 +2,7 @@
 title: RL Chess Agent
 date: 2026-10-07
 description: An AlphaZero-inspired reinforcement learning chess engine built from scratch. Uses a Transformer neural network as the evaluation backbone, Monte Carlo Tree Search (MCTS) for move selection, and a deterministic Alpha-Beta endgame solver that takes over in simplified positions to force checkmate.
-gtihub repo: https://github.com/ag3ntmoriarty/RLChess
+github repo: https://github.com/ag3ntmoriarty/RLChess
 ---
 An AlphaZero-inspired reinforcement learning chess engine built from scratch. Uses a **Transformer neural network** as the evaluation backbone, **Monte Carlo Tree Search (MCTS)** for move selection, and a deterministic **Alpha-Beta endgame solver** that takes over in simplified positions to force checkmate.
 

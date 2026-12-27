@@ -2,7 +2,7 @@
 title: M.E.A.P - Meta Enhanced A.I. Palette
 date: 2024-04-10T06:49:05+05:30
 description: ME.A.P is a diffusion-based AI-powered image colorization tool that enhances black-and-white images with user-guided textual prompts for personalized and accurate colorization.
-gtihub repo: https://github.com/Bad-Astronomer/Meap-Project
+github repo: https://github.com/Bad-Astronomer/Meap-Project
 ---
 ![[meap_sample.png]]
 
@@ -21,5 +21,5 @@ The landscape of image colorization tools is populated with solutions that predo
 
 ### Contributors
 - Kedar Kulkarni
-- HImanshu Patil
+- Himanshu Patil
 - Isha Khandalekar

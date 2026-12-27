@@ -42,4 +42,4 @@ $$s \mathbf{p} = K [R \vert{} \mathbf{t}] \mathbf{P}_w$$
 
 ## Related
 - [[Stereo Camera]]
-- [[RGBD Camera]]
+- RGBD Camera
